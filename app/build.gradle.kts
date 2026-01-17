@@ -47,7 +47,16 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
+    //implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0")
+
     val room_version = "2.8.4"
     implementation("androidx.room:room-runtime:$room_version")
     kapt("androidx.room:room-compiler:$room_version")
+
+    // Kodein
+    val kodein_version = "6.4.0"
+    //implementation("org.kodein.di:kodein-di:7.22.0")
+    //implementation("org.kodein.di:kodein-di-jvm:7.22.0")
+    implementation("org.kodein.di:kodein-di-generic-jvm:$kodein_version")
+    implementation("org.kodein.di:kodein-di-framework-android-x:$kodein_version")
 }

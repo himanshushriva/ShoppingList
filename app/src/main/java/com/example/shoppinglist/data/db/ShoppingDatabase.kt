@@ -1,9 +1,10 @@
-package com.example.shoppinglist
+package com.example.shoppinglist.data.db
 
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.example.shoppinglist.data.db.entities.ShoppingItem
 
 @Database(
     [ShoppingItem::class],
@@ -20,7 +21,7 @@ abstract class ShoppingDatabase() : RoomDatabase() {
 
         // The way Philipp do this
         // operator function means whenever we create an instance/object of ShoppingDatabase class,
-        // this operator function will get invoked.
+        // this `operator function invoke` will get invoked.
         operator fun invoke(context: Context) = instance ?: synchronized(LOCK) {
             instance ?: createDatabase(context).also { instance = it }
         }
