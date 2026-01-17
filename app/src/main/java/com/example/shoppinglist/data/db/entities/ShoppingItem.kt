@@ -9,7 +9,7 @@ data class ShoppingItem(
     @ColumnInfo("item_name")
     val name: String,
     @ColumnInfo("item_amount")
-    val amount: Int
+    var amount: Int                 // Here, it is a var because we are increasing and decreasing it in the ShoppingItemAdapter
 ) {
     @PrimaryKey(autoGenerate = true)
     var id: Int? = null            // Declaring primary key here, so we don't have to pass
