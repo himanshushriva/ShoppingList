@@ -16,7 +16,7 @@ import com.example.shoppinglist.other.ShoppingItemAdapter
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 // Project By Philipp Lackner
-class ShoppingActivity : AppCompatActivity()/*, AddDialogListener*/ {
+class ShoppingActivity : AppCompatActivity(), AddDialogListener {
 
     lateinit var shoppingViewModel: ShoppingViewModel
 
@@ -50,7 +50,7 @@ class ShoppingActivity : AppCompatActivity()/*, AddDialogListener*/ {
 
         val fab = findViewById<FloatingActionButton>(R.id.fab)
 
-        fab.setOnClickListener {
+        /*fab.setOnClickListener {
             AddShoppingItemDialog(
                 this,
                 object : AddDialogListener {
@@ -60,6 +60,16 @@ class ShoppingActivity : AppCompatActivity()/*, AddDialogListener*/ {
                     }
                 }
             ).show()
+        }*/
+
+        fab.setOnClickListener {
+            AddShoppingItemDialog(this)
+                .show()
         }
+    }
+
+    // Implementing onAddButtonClicked method from AddDialogListener interface
+    override fun onAddButtonClicked(item: ShoppingItem) {   // This onAddButtonClicked method will be called from AddShoppingItemDialog class.
+        shoppingViewModel.upsert(item)
     }
 }
