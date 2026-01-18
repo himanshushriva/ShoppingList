@@ -4,8 +4,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:alpha="@integer/material_motion_duration_long_1"
+    android:elevation="20dp"
     android:orientation="vertical"
-    android:layout_margin="10dp"
+    android:outlineAmbientShadowColor="@color/black"
     android:padding="16dp">
     <!--android:background="@color/lightergrey2"-->
 
@@ -19,7 +21,7 @@
         android:textSize="20sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-        <!--android:textColor="@android:color/white"-->
+    <!--android:textColor="@android:color/white"-->
 
 
     <TextView
@@ -51,9 +53,9 @@
         android:layout_width="35dp"
         android:layout_height="35dp"
         android:layout_marginTop="16dp"
-        android:src="@drawable/ic_plus"
         android:clickable="true"
         android:focusable="true"
+        android:src="@drawable/ic_plus"
         android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvAmount" />
@@ -65,12 +67,22 @@
         android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
         android:layout_marginRight="16dp"
-        android:src="@drawable/ic_minus"
         android:clickable="true"
         android:focusable="true"
+        android:src="@drawable/ic_minus"
         android:textSize="20sp"
         app:layout_constraintEnd_toStartOf="@+id/ivPlus"
         app:layout_constraintTop_toBottomOf="@+id/tvAmount" />
 
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        app:dividerThickness="1dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/ivDelete" />
+        <!--app:dividerColor="@color/black"-->
 
 </androidx.constraintlayout.widget.ConstraintLayout>

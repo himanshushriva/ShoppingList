@@ -1,4 +1,4 @@
-package com.example.shoppinglist.ui.shoppinglist
+package com.example.shoppinglist.other
 
 import android.view.LayoutInflater
 import android.view.View
@@ -8,6 +8,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.shoppinglist.R
 import com.example.shoppinglist.data.db.entities.ShoppingItem
+import com.example.shoppinglist.ui.shoppinglist.ShoppingViewModel
 
 class ShoppingItemAdapter(
     /*private val*/var items: List<ShoppingItem>,
@@ -17,7 +18,8 @@ class ShoppingItemAdapter(
         parent: ViewGroup,
         viewType: Int
     ): ShoppingViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.shopping_item, parent, false)
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.shopping_item, parent, false)
         return ShoppingViewHolder(view)
     }
 
