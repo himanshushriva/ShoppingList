@@ -10,9 +10,10 @@ import com.example.shoppinglist.R
 import com.example.shoppinglist.data.db.entities.ShoppingItem
 
 class AddShoppingItemDialog(
-    private val activity: ShoppingActivity,
+    activity: ShoppingActivity,
     /*private val addDialogListener: AddDialogListener*/
-) : AppCompatDialog(activity/* as Context*/)/*, AddDialogListener*/ {
+    private val onSave: (item: ShoppingItem) -> Unit
+) : AppCompatDialog(activity/* as Context*/) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,8 +35,16 @@ class AddShoppingItemDialog(
             }
 
             val item = ShoppingItem(name, amount.toInt())
+
+            // 1st method
             //addDialogListener.onAddButtonClicked(item)    // calling onAddButtonClicked method, implemented in ShoppingActivity class.
-            activity.onAddButtonClicked(item)               // calling onAddButtonClicked method, implemented in ShoppingActivity class.
+
+            // 2nd method
+            //activity.onAddButtonClicked(item)               // calling onAddButtonClicked method, implemented in ShoppingActivity class.
+
+            // 3rd method
+            onSave(item)
+
             dismiss()
         }
 
@@ -43,6 +52,4 @@ class AddShoppingItemDialog(
             cancel()
         }
     }
-
-    /*override fun onAddButtonClicked(item: ShoppingItem) = Unit*/
 }
