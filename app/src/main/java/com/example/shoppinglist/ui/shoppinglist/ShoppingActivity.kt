@@ -14,11 +14,18 @@ import com.example.shoppinglist.data.db.entities.ShoppingItem
 import com.example.shoppinglist.data.repositories.ShoppingRepository
 import com.example.shoppinglist.other.ShoppingItemAdapter
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import org.kodein.di.Kodein
+import org.kodein.di.KodeinAware
+import org.kodein.di.android.kodein
+import org.kodein.di.generic.instance
 
 // Project By Philipp Lackner
-class ShoppingActivity : AppCompatActivity()/*, AddDialogListener*/ {
+class ShoppingActivity : AppCompatActivity(), KodeinAware {
 
-    lateinit var shoppingViewModel: ShoppingViewModel
+    override val kodein by kodein()
+    private val factory: ShoppingViewModelFactory by instance()
+
+    //lateinit var shoppingViewModel: ShoppingViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,19 +37,21 @@ class ShoppingActivity : AppCompatActivity()/*, AddDialogListener*/ {
             insets
         }
 
-        val database = ShoppingDatabase/*.invoke*/(this)
-        val repository = ShoppingRepository(database)
-        val factory = ShoppingViewModelFactory(repository)
+        // Instantiating these classes inside the activity class is a bad practice
+//        val database = ShoppingDatabase/*.invoke*/(this)
+//        val repository = ShoppingRepository(database)
+//        val factory = ShoppingViewModelFactory(repository)
 
-        shoppingViewModel = ViewModelProvider(this, factory)
+        val shoppingViewModel = ViewModelProvider(this, factory)
             .get(ShoppingViewModel/*(repository)*/::class.java)
-        val adapter = ShoppingItemAdapter(listOf()/*emptyList()*/, shoppingViewModel)
 
         val rvShoppingItems = findViewById<RecyclerView>(R.id.rvShoppingItems)
         rvShoppingItems.layoutManager = LinearLayoutManager(this)
+
+        val adapter = ShoppingItemAdapter(listOf()/*emptyList()*/, shoppingViewModel)
         rvShoppingItems.adapter = adapter
 
-        repository.getAllShoppingItems().observe(this) {
+        shoppingViewModel.getAllShoppingItems().observe(this) {
             adapter.items = it
             adapter.notifyDataSetChanged()
             //adapter.notifyItemChanged(it.size)
