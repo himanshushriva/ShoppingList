@@ -1,5 +1,6 @@
 package com.example.shoppinglist.ui.shoppinglist
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -9,12 +10,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.shoppinglist.R
-import com.example.shoppinglist.data.db.ShoppingDatabase
-import com.example.shoppinglist.data.db.entities.ShoppingItem
-import com.example.shoppinglist.data.repositories.ShoppingRepository
 import com.example.shoppinglist.other.ShoppingItemAdapter
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import org.kodein.di.Kodein
 import org.kodein.di.KodeinAware
 import org.kodein.di.android.kodein
 import org.kodein.di.generic.instance
@@ -27,6 +24,7 @@ class ShoppingActivity : AppCompatActivity(), KodeinAware {
 
     //lateinit var shoppingViewModel: ShoppingViewModel
 
+    //@SuppressLint("NotifyDataSetChanged")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -59,7 +57,7 @@ class ShoppingActivity : AppCompatActivity(), KodeinAware {
 
         val fab = findViewById<FloatingActionButton>(R.id.fab)
 
-        fab.setOnClickListener {
+        /*fab.setOnClickListener {
             AddShoppingItemDialog(
                 this,
                 object : AddDialogListener {
@@ -69,6 +67,13 @@ class ShoppingActivity : AppCompatActivity(), KodeinAware {
                     }
                 }
             ).show()
+        }*/
+
+        fab.setOnClickListener {
+            AddShoppingItemDialog(this)
+                .onAddButtonClicked({
+                    shoppingViewModel.upsert(item = it)
+                }).show()
         }
     }
 }

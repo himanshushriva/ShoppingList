@@ -2,7 +2,6 @@ package com.example.shoppinglist.ui.shoppinglist
 
 import android.content.Context
 import android.os.Bundle
-import android.util.Log
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
@@ -12,8 +11,10 @@ import com.example.shoppinglist.data.db.entities.ShoppingItem
 
 class AddShoppingItemDialog(
     private val context: Context,
-    private val addDialogListener: AddDialogListener
+    /*private val addDialogListener: AddDialogListener*/
 ) : AppCompatDialog(context)/*, AddDialogListener*/ {
+
+    private lateinit var _call: (item: ShoppingItem) -> Unit
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,12 +36,21 @@ class AddShoppingItemDialog(
             }
 
             val item = ShoppingItem(name, amount.toInt())
-            addDialogListener.onAddButtonClicked(item)    // calling onAddButtonClicked method, implemented in ShoppingActivity class.
+            //addDialogListener.onAddButtonClicked(item)    // calling onAddButtonClicked method, implemented in ShoppingActivity class.
+
+            _call(item)
             dismiss()
         }
 
         tvCancel.setOnClickListener {
             cancel()
         }
+    }
+
+    fun onAddButtonClicked(call: /*AddShoppingItemDialog.*/(item: ShoppingItem) -> Unit): AddShoppingItemDialog {
+
+        _call = call
+
+        return this
     }
 }
